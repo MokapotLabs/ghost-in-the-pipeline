@@ -163,7 +163,7 @@ class GhostRecordingE2ETest {
     assertFalse(contract.contains("Finish play"));
     try (var input = getClass().getClassLoader()
         .getResourceAsStream("META-INF/pipeline/branching.json")) {
-      var branching = new com.fasterxml.jackson.databind.ObjectMapper().readTree(input);
+      var branching = new tools.jackson.databind.ObjectMapper().readTree(input);
       var completions = new HashSet<String>();
       branching.get("definitionCompletions").forEach(
           completion -> completions.add(completion.get("definitionId").asText()));

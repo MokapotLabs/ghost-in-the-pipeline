@@ -10,7 +10,7 @@ import org.pipelineframework.connector.decision.*;
 class AgentSafetyTest {
   @Test
   void actionPromptIsNonemptyExplicitAndExportedAsTheActualTypedRequest() throws Exception {
-    var json = new com.fasterxml.jackson.databind.ObjectMapper();
+    var json = new tools.jackson.databind.ObjectMapper();
     var game = Rules.newGame(1983, 1, 1);
     var output = new LinkedHashMap<String, Object>();
     output.put("promptVersion", Observations.PROMPT_VERSION);
@@ -46,7 +46,7 @@ class AgentSafetyTest {
 
   @Test
   void visitSummaryIsAnExactAliasOfObservedMemory() throws Exception {
-    var json = new com.fasterxml.jackson.databind.ObjectMapper();
+    var json = new tools.jackson.databind.ObjectMapper();
     var game = Rules.newGame(1983, 1, 1);
     for (String action :
         List.of("START", "TURN_RIGHT", "FORWARD", "TURN_RIGHT", "TURN_RIGHT", "FORWARD")) {
