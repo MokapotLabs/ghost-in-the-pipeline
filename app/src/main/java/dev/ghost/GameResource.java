@@ -17,7 +17,7 @@ public class GameResource {
   @Inject PipelineExecutionService pipelines;
   @Inject ModelSettings settings;
 
-  public record NewGame(long seed, int level, boolean singleLevel) {}
+  public record NewGame(Long seed, Integer level, Boolean singleLevel) {}
 
   public record Action(String action, long revision) {}
 
@@ -36,10 +36,12 @@ public class GameResource {
   @POST
   public Uni<Map<String, Object>> reset(NewGame request) {
     if (request == null) throw new BadRequestException("Game request is required");
-    int level = request.level() == 0 ? 1 : request.level();
+    long seed = request.seed() == null ? 0L : request.seed();
+    int level = request.level() == null || request.level() == 0 ? 1 : request.level();
+    boolean singleLevel = Boolean.TRUE.equals(request.singleLevel());
     RunState r;
     try {
-      r = session.reset(request.seed(), level, request.singleLevel() ? level : 3);
+      r = session.reset(seed, level, singleLevel ? level : 3);
     } catch (IllegalArgumentException e) {
       throw new BadRequestException(e.getMessage());
     }
