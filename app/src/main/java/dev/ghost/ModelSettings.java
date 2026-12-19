@@ -37,7 +37,7 @@ public class ModelSettings {
             .config()
             .get("model")
             .toString();
-      try (var stream = getClass().getClassLoader().getResourceAsStream("pipeline.yaml")) {
+      try (var stream = getClass().getClassLoader().getResourceAsStream("pipeline.tpl")) {
         return loader.load(stream).connectors().get(binding).config().get("model").toString();
       }
     } catch (Exception e) {
